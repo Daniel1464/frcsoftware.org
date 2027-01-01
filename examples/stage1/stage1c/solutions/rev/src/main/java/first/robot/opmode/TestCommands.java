@@ -13,13 +13,10 @@ import org.wpilib.tunable.TunableTable;
 import org.wpilib.tunable.Tunables;
 
 @Utility
-public class PIDTuning extends PeriodicOpMode {
+public class TestCommands extends PeriodicOpMode {
 
-  public PIDTuning(Robot robot) {
+  public TestCommands(Robot robot) {
     TunableTable table = Tunables.getTable("PIDTuning");
-
-    table.publish("HeadingPID", robot.drivetrain.getHeadingController());
-    table.publish("DistancePID", robot.drivetrain.getDriveDistanceController());
 
     table.publish("Turn-90", robot.drivetrain.turnInPlace(Rotation2d.fromDegrees(-90)));
     table.publish("Turn0", robot.drivetrain.turnInPlace(Rotation2d.fromDegrees(0)));

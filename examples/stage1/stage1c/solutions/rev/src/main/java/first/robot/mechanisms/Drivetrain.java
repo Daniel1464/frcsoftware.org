@@ -28,6 +28,7 @@ import org.wpilib.math.geometry.Rotation2d;
 import org.wpilib.math.util.UnitConversions;
 import org.wpilib.telemetry.Telemetry;
 import org.wpilib.telemetry.TelemetryTable;
+import org.wpilib.tunable.Tunables;
 
 // [checkin]
 public class Drivetrain implements Mechanism {
@@ -91,6 +92,9 @@ public class Drivetrain implements Mechanism {
     headingController.setTolerance(0.05, 0.2);
     headingController.enableContinuousInput(-Math.PI, Math.PI);
     // [/pidController2]
+
+    Tunables.publish("Drive/HeadingPID", headingController);
+    Tunables.publish("Drive/DistancePID", driveDistanceController);
   }
 
   // [/checkinHalf]

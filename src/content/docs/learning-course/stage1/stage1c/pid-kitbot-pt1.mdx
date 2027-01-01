@@ -77,6 +77,12 @@ In the `Drivetrain()` constructor, under `setDefaultCommand(idle())` add the tol
 
 </Tabs>
 
+Then, make the PID controllers tunable by adding calls to `Tunables.publish` in the constructor:
+
+```java {ctreRobot}#pidControllerPublish
+
+```
+
 ## Check Up
 
 Your `Drivetrain.java` file should look like this:
@@ -120,10 +126,9 @@ The target's degrees can be found by using `.getDegrees()`.
     ``` java
     public Command turnInPlace(Rotation2d target) {
         return run(coroutine -> {
-   
-        coroutine.yield();
+            coroutine.yield();
         })
-        .named("Turn in Place to angle " + target.getDegrees() + "deg");
+          .named("Turn in Place to angle " + target.getDegrees() + "deg");
     }
     ```
 </Aside>
