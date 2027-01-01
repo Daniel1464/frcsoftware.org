@@ -16,7 +16,7 @@ import org.wpilib.tunable.Tunables;
 public class TestCommands extends PeriodicOpMode {
 
   public TestCommands(Robot robot) {
-    TunableTable table = Tunables.getTable("PIDTuning");
+    TunableTable table = Tunables.getTable("TestCommands");
 
     table.publish("Turn-90", robot.drivetrain.turnInPlace(Rotation2d.fromDegrees(-90)));
     table.publish("Turn0", robot.drivetrain.turnInPlace(Rotation2d.fromDegrees(0)));
